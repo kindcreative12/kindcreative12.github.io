@@ -1,0 +1,133 @@
+/* =========================================================
+   Colour themes
+
+   Every colour on every page comes from this file. A theme is one
+   block of variables on :root[data-theme="..."].
+   "natural" is also the default when no theme is set.
+
+   Each theme has two groups:
+   - page colours (--bg, --surface, --text, --muted, --accent,
+     --accent-2, --border): for any page. Use these on new pages.
+   - picture colours (--sky-1, --water-2, --tree-front ...): only
+     for the landing page's landscape and fog.
+
+   The picture (tools/build_landscape.py) reads these names, for
+   example style="fill:var(--water-1)". The fog is colourless: it
+   is a see-through veil of --fog (an "r g b" triplet), so the
+   picture's own colours show through it.
+
+   To add a theme: copy the natural block, change the name and
+   every value, then add it to the THEMES list in js/site.js.
+   Every theme must set every variable.
+   ========================================================= */
+
+:root,
+:root[data-theme="natural"] {
+  /* page colours: use these on every page */
+  --bg: #f6f1e4;  --surface: #ffffff;  --text: #1d2b20;  --muted: #5b6b5e;
+  --accent: #1f6fa8;  --accent-2: #f06a1f;  --border: #d9d2bf;
+  /* picture colours: the landing page's landscape */
+  --sky-1: #6fa8d6;  --sky-2: #f6d58a;  --sky-3: #f59a4a;
+  --sun-1: #fffbe8;  --sun-2: #ffd25c;  --sun-3: #ffa733;
+  --sun-glow: #ffb347;  --sun-ring: #ffd27a;  --sun-rays: #fff0b0;
+  --land-far: #8a9a5b;
+  --tree-back: #4f7d4a;  --tree-mid: #2f5e34;  --tree-front: #173d22;
+  --trunk: #3b2416;  --forest-floor: #22401f;
+  --meadow-1: #d8b84a;  --meadow-2: #7fae45;  --meadow-3: #3f7d33;
+  --hill-1: #c98a3a;  --hill-2: #b8a04a;
+  --water-1: #1f6fa8;  --water-2: #3d8fc4;  --water-3: #f2b45c;
+  --current: #e8f6ff;  --glint: #fff6c8;
+  --flame-1: #f06a1f;  --flame-2: #ffb02e;  --flame-3: #fff3b0;
+  --fire-glow: #ff9a3c;  --spark: #ffcc55;
+  --stone: #6b6258;  --log-1: #5a3520;  --log-2: #43271a;
+  --fog: 255 255 255;  --label: #23402a;
+  --heading: #ffffff;  --heading-shadow: rgba(0, 0, 0, 0.6);
+}
+
+:root[data-theme="cyberpunk"] {
+  /* page colours: use these on every page */
+  --bg: #0b0420;  --surface: #1a0b33;  --text: #f4e9ff;  --muted: #b59ad6;
+  --accent: #00e5ff;  --accent-2: #ff2e88;  --border: #3a1f66;
+  /* picture colours: the landing page's landscape */
+  --sky-1: #0b0420;  --sky-2: #2a0b4a;  --sky-3: #ff2e88;
+  --sun-1: #fff0ff;  --sun-2: #ff4fd8;  --sun-3: #b026ff;
+  --sun-glow: #ff2ea6;  --sun-ring: #ff6ad5;  --sun-rays: #00f0ff;
+  --land-far: #1a0f3a;
+  --tree-back: #2b1b5e;  --tree-mid: #1d1147;  --tree-front: #0f0a2a;
+  --trunk: #05030f;  --forest-floor: #140a30;
+  --meadow-1: #2a1050;  --meadow-2: #170b38;  --meadow-3: #0a0620;
+  --hill-1: #4a1278;  --hill-2: #250a48;
+  --water-1: #00e5ff;  --water-2: #00a3ff;  --water-3: #ff2e88;
+  --current: #e0ffff;  --glint: #00f0ff;
+  --flame-1: #ff2e88;  --flame-2: #ffb3f0;  --flame-3: #ffffff;
+  --fire-glow: #ff2ea6;  --spark: #00f0ff;
+  --stone: #3a2f5a;  --log-1: #2a1a40;  --log-2: #1f1230;
+  --fog: 14 6 28;  --label: #ff6ad5;
+  --heading: #ffffff;  --heading-shadow: rgba(0, 0, 0, 0.6);
+}
+
+:root[data-theme="mono"] {
+  /* page colours: use these on every page */
+  --bg: #f2f2f2;  --surface: #ffffff;  --text: #111111;  --muted: #666666;
+  --accent: #111111;  --accent-2: #555555;  --border: #cccccc;
+  /* picture colours: the landing page's landscape */
+  --sky-1: #e6e6e6;  --sky-2: #cfcfcf;  --sky-3: #b5b5b5;
+  --sun-1: #ffffff;  --sun-2: #f0f0f0;  --sun-3: #dcdcdc;
+  --sun-glow: #ffffff;  --sun-ring: #ffffff;  --sun-rays: #ffffff;
+  --land-far: #9a9a9a;
+  --tree-back: #8a8a8a;  --tree-mid: #5a5a5a;  --tree-front: #2b2b2b;
+  --trunk: #1e1e1e;  --forest-floor: #3a3a3a;
+  --meadow-1: #bdbdbd;  --meadow-2: #9e9e9e;  --meadow-3: #7d7d7d;
+  --hill-1: #a8a8a8;  --hill-2: #b5b5b5;
+  --water-1: #6e6e6e;  --water-2: #8c8c8c;  --water-3: #d0d0d0;
+  --current: #f5f5f5;  --glint: #ffffff;
+  --flame-1: #7a7a7a;  --flame-2: #c8c8c8;  --flame-3: #ffffff;
+  --fire-glow: #ffffff;  --spark: #ffffff;
+  --stone: #5e5e5e;  --log-1: #3a3a3a;  --log-2: #2a2a2a;
+  --fog: 255 255 255;  --label: #2b2b2b;
+  --heading: #ffffff;  --heading-shadow: rgba(0, 0, 0, 0.6);
+}
+
+:root[data-theme="alien"] {
+  /* page colours: use these on every page */
+  --bg: #0f2b33;  --surface: #173a42;  --text: #eafff4;  --muted: #9fd8c4;
+  --accent: #b6ff3b;  --accent-2: #3bffd1;  --border: #2f6b5f;
+  /* picture colours: the landing page's landscape */
+  --sky-1: #0f2b33;  --sky-2: #2f6b5f;  --sky-3: #b6ff6b;
+  --sun-1: #f6ffe0;  --sun-2: #b6ff3b;  --sun-3: #4bd16b;
+  --sun-glow: #b6ff6b;  --sun-ring: #d8ff8a;  --sun-rays: #e8ffb0;
+  --land-far: #3c2a5a;
+  --tree-back: #7a3fa0;  --tree-mid: #5a2580;  --tree-front: #3a1258;
+  --trunk: #1f3b3a;  --forest-floor: #2a1040;
+  --meadow-1: #7a3a9a;  --meadow-2: #4a2070;  --meadow-3: #2e1450;
+  --hill-1: #9a4fc0;  --hill-2: #b06ad0;
+  --water-1: #3bffd1;  --water-2: #19c4b8;  --water-3: #b6ff3b;
+  --current: #e0fff5;  --glint: #e8ffb0;
+  --flame-1: #3bffd1;  --flame-2: #b6ff3b;  --flame-3: #f6ffe0;
+  --fire-glow: #3bffd1;  --spark: #b6ff3b;
+  --stone: #4a3a6a;  --log-1: #2a1a40;  --log-2: #1f1230;
+  --fog: 236 255 244;  --label: #3a1258;
+  --heading: #ffffff;  --heading-shadow: rgba(0, 0, 0, 0.6);
+}
+
+:root[data-theme="winter"] {
+  /* page colours: use these on every page */
+  --bg: #f3f7fb;  --surface: #ffffff;  --text: #1f3a5f;  --muted: #5c7590;
+  --accent: #2f6f9f;  --accent-2: #f08a3c;  --border: #d6e2ec;
+  /* picture colours: the landing page's landscape */
+  --sky-1: #dfe9f2;  --sky-2: #eef3f7;  --sky-3: #f6dcd0;
+  --sun-1: #ffffff;  --sun-2: #fff4e0;  --sun-3: #ffe2c4;
+  --sun-glow: #fff1e0;  --sun-ring: #ffffff;  --sun-rays: #ffffff;
+  --land-far: #c9d6e2;
+  --tree-back: #a9bccb;  --tree-mid: #7f98ab;  --tree-front: #4e6a7f;
+  --trunk: #5a4a42;  --forest-floor: #e9f0f5;
+  --meadow-1: #ffffff;  --meadow-2: #eef4f8;  --meadow-3: #dbe6ee;
+  --hill-1: #f4f7fa;  --hill-2: #e6eef4;
+  --water-1: #8fb8cf;  --water-2: #b9d6e4;  --water-3: #e8f2f7;
+  --current: #ffffff;  --glint: #ffffff;
+  --flame-1: #f08a3c;  --flame-2: #f7b84d;  --flame-3: #fff0b8;
+  --fire-glow: #ffb35c;  --spark: #ffd27a;
+  --stone: #8a8f96;  --log-1: #6b4630;  --log-2: #5a3a27;
+  --fog: 255 255 255;  --label: #4e6a7f;
+  --heading: #1f3a5f;  --heading-shadow: rgba(255, 255, 255, 0.8);
+}

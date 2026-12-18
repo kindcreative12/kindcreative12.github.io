@@ -1,0 +1,76 @@
+/* =========================================================
+   Section pages: forest.html, sun.html, river.html
+   (shared styles are in base.css, colours in themes.css)
+
+   Each page is one of the landing page's sections seen up close, so it
+   uses the picture colours from themes.css, like the landscape does.
+   <body data-section="forest|sun|river"> picks the scene below and tells
+   js/site.js that this is a section page (it arrives in fog).
+
+   For now each page is a placeholder scene. The full scenes, with
+   projects as fruit, sparks and streams, are the next steps of the plan.
+   ========================================================= */
+
+.scene {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  place-content: center;
+  gap: 1rem;
+  padding: 96px 20px;
+  text-align: center;
+  color: var(--heading);
+  text-shadow: 0 2px 12px var(--heading-shadow);
+  transition: background 0.8s ease;
+}
+
+.scene h1 {
+  font-size: clamp(2.4rem, 7vw, 5rem);
+  font-weight: normal;
+  letter-spacing: 0.08em;
+  line-height: 1.1;
+}
+
+.scene p {
+  max-width: 32rem;
+  margin: 0 auto;
+  font-size: clamp(1rem, 1.6vw, 1.2rem);
+}
+
+.scene__back {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  z-index: 20;
+  padding: 8px 16px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 14px;
+  text-decoration: none;
+  text-shadow: none;
+}
+
+/* ---------- The three scenes ----------
+   Each page opens on the colours its zoom on the landing page ends on, so
+   the change of page can't be seen through the fog: the forest's leaves,
+   the heart of the flame, the stream running between meadows. */
+
+[data-section="forest"] .scene {
+  /* a dark band up the middle: the trunk of one big tree */
+  background: linear-gradient(to right, var(--tree-mid) 8%, var(--tree-front) 35% 65%,
+                              var(--tree-mid) 92%);
+}
+
+[data-section="sun"] .scene {
+  background: radial-gradient(ellipse 70% 60% at 50% 75%, var(--flame-3), var(--flame-2) 25%,
+                              var(--flame-1) 50%, var(--fire-glow) 70%, var(--sky-3));
+}
+
+[data-section="river"] .scene {
+  /* the stream runs down to the right, like the one the zoom follows */
+  background: linear-gradient(210deg, var(--meadow-2) 15%, var(--water-2) 35%,
+                              var(--water-1) 65%, var(--meadow-3) 85%);
+}
